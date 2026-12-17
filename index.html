@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LayerLab 3D | لاير لاب للطباعة ثلاثية الأبعاد</title>
+  <meta name="description" content="متجر LayerLab 3D للطباعة ثلاثية الأبعاد: علب إلكترونيات، ميداليات بالأسماء، ديكورات عصرية، إكسسوارات مكتب، وطباعة مخصصة حسب طلبك." />
+
+  <!-- Open Graph لمشاركة اللينك بشكل شيك على واتساب وفيسبوك -->
+  <meta property="og:title" content="LayerLab 3D | لاير لاب للطباعة ثلاثية الأبعاد" />
+  <meta property="og:description" content="نحوّل فكرتك إلى قطعة حقيقية بدقة عالية وخامات ممتازة. اطلب منتجاتنا أو نفّذ تصميمك الخاص الآن." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://media.printables.com/media/prints/106225/images/1059635_413f271a-7a5e-4efc-8597-defd139fc7a9/thumbs/inside/1280x960/jpg/all_2x_yellow.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">LayerLab <span>3D</span></a>
+      <nav class="nav-links">
+        <a href="#products">المنتجات</a>
+        <a href="#how-it-works">كيف نعمل؟</a>
+        <a href="#custom">طلب طباعة خاصة</a>
+      </nav>
+      <button class="cart-btn" id="openCartBtn" aria-label="فتح سلة المشتريات">
+        🛒 السلة <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="pill">طباعة ثلاثية الأبعاد عالية الدقة</span>
+      <h1>نحوّل فكرتك إلى <span class="highlight">قطعة حقيقية</span></h1>
+      <p>
+        علب إلكترونيات بمقاسات مظبوطة، ديكورات عصرية، ميداليات بالأسماء، إكسسوارات مكتب، وقطع مخصصة
+        تُطبع حسب طلبك بأفضل خامات البلاستيك.
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">تصفح المنتجات</a>
+        <a href="#custom" class="btn btn-outline">اطلب تصميم خاص</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم كيف نعمل؟ -->
+  <section class="section how-section" id="how-it-works">
+    <div class="container">
+      <div class="section-header center">
+        <h2>إزاي تطلب مننا في 3 خطوات؟</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>اختر المنتج أو ابعت فكرتك</h3>
+          <p>تصفح المنتجات الجاهزة وحدد لونك المفضل، أو ابعتلنا مقاسات القطعة اللي في دماغك.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>نطبعها بدقة عالية</h3>
+          <p>نجهز التصميم ونطبعه بخامات PLA / PETG قوية وتشطيب نضيف يليق بمشروعك.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>توصيل سريع لباب البيت</h3>
+          <p>بنتواصل معاك على الواتساب لتأكيد الطلب ونوصلهولك في أسرع وقت.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المنتجات -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <h2>أحدث المنتجات الجاهزة</h2>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="ابحث عن منتج (مثال: علبة، ميدالية، ستاند...)" />
+        </div>
+      </div>
+
+      <div class="filters" id="filterButtons">
+        <button class="filter-btn active" data-category="all">الكل</button>
+        <button class="filter-btn" data-category="enclosures">علب إلكترونيات</button>
+        <button class="filter-btn" data-category="decor">ديكورات وميداليات</button>
+        <button class="filter-btn" data-category="accessories">إكسسوارات</button>
+        <button class="filter-btn" data-category="desk">مكتب ومذاكرة</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- المنتجات بتتولد تلقائي من script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الطلب المخصص -->
+  <section class="section custom-section" id="custom">
+    <div class="container">
+      <div class="custom-card">
+        <div>
+          <h2>عندك فكرة أو مقاسات معينة؟</h2>
+          <p>
+            اكتب لنا تفاصيل القطعة اللي محتاجها (الأبعاد، اللون، أو رابط ملف STL إن وجد)،
+            وهنرد عليك فوراً على الواتساب بالسعر ووقت التنفيذ.
+          </p>
+        </div>
+
+        <form id="customOrderForm" class="custom-form">
+          <input type="text" id="custName" placeholder="اسمك" required />
+          <select id="custColor" required>
+            <option value="">اختر اللون المفضل</option>
+            <option value="أسود">أسود</option>
+            <option value="أبيض">أبيض</option>
+            <option value="رمادي">رمادي</option>
+            <option value="أحمر">أحمر</option>
+            <option value="أزرق">أزرق</option>
+            <option value="لون آخر (سأوضحه في الرسالة)">لون آخر</option>
+          </select>
+          <textarea id="custDetails" rows="4" placeholder="وصف القطعة، المقاسات التقريبية، أو أي ملاحظات..." required></textarea>
+          <button type="submit" class="btn btn-primary full-width">
+            إرسال الطلب على واتساب 💬
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 LayerLab 3D — جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- نافذة تفاصيل المنتج (Quick View Modal) -->
+  <div class="modal-overlay" id="productModalOverlay">
+    <div class="modal-card" id="productModal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeModalBtn" aria-label="إغلاق">✕</button>
+      <div class="modal-grid">
+        <div class="modal-image">
+          <img id="modalImg" src="" alt="" />
+        </div>
+        <div class="modal-details">
+          <span class="product-category" id="modalCategory"></span>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <ul class="specs-list">
+            <li><strong>الخامة:</strong> <span id="modalMaterial"></span></li>
+            <li><strong>المقاسات التقريبية:</strong> <span id="modalSize"></span></li>
+            <li><strong>مدة التنفيذ:</strong> <span id="modalTime"></span></li>
+          </ul>
+
+          <div class="option-group">
+            <label>اختر اللون:</label>
+            <div class="color-swatches" id="modalColors"></div>
+          </div>
+
+          <div class="modal-actions">
+            <div class="qty-controls modal-qty">
+              <button class="qty-btn" id="modalQtyMinus">-</button>
+              <span id="modalQtyVal">1</span>
+              <button class="qty-btn" id="modalQtyPlus">+</button>
+            </div>
+            <button class="btn btn-primary flex-1" id="modalAddBtn">
+              أضف للسلة
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة السلة الجانبية -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>سلة المشتريات</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">السلة فاضية حالياً.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="shipping-fields">
+        <input type="text" id="shipName" placeholder="الاسم بالكامل (مطلوب للطلب)" />
+        <input type="text" id="shipAddress" placeholder="المحافظة / العنوان التفصيلي" />
+      </div>
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <strong id="cartTotal">0 ج.م</strong>
+      </div>
+      <button class="btn btn-primary full-width" id="checkoutBtn">
+        إتمام الطلب عبر واتساب 💬
+      </button>
+    </div>
+  </aside>
+
+  <!-- زر واتساب عائم -->
+  <a
+    href="https://wa.me/201102511772?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20LayerLab%203D%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="تواصل معنا عبر واتساب"
+    title="تواصل معنا على واتساب"
+  >
+    💬
+  </a>
+
+  <!-- نافذة تنبيه مخصصة داخل الصفحة -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
