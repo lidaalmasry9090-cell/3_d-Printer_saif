@@ -3,226 +3,405 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LayerLab 3D | طباعة ثلاثية الأبعاد وتصميم مخصص</title>
-  <meta name="description" content="متجر LayerLab 3D للطباعة ثلاثية الأبعاد: علب إلكترونيات، ميداليات بالأسماء، ديكورات عصرية، إكسسوارات مكتب، وطباعة مخصصة حسب طلبك." />
+  <title>LayerLab 3D | استوديو الطباعة ثلاثية الأبعاد والحلول الهندسية</title>
+  <meta name="description" content="LayerLab 3D | خدمات الطباعة ثلاثية الأبعاد بتقنية FDM وتصميم علب الإلكترونيات والباور بانك ومشاريع التخرج في مصر." />
 
-  <!-- Open Graph لمشاركة اللينك بشكل شيك على واتساب وفيسبوك -->
-  <meta property="og:title" content="LayerLab 3D | لاير لاب للطباعة ثلاثية الأبعاد" />
-  <meta property="og:description" content="نحوّل فكرتك إلى قطعة حقيقية بدقة عالية وخامات ممتازة. اطلب منتجاتنا أو نفّذ تصميمك الخاص الآن." />
+  <meta property="og:site_name" content="LayerLab 3D" />
+  <meta property="og:title" content="LayerLab 3D | استوديو الطباعة ثلاثية الأبعاد والحلول الهندسية" />
+  <meta property="og:description" content="نحوّل فكرتك من رسم CAD إلى قطعة حقيقية بدقة 0.1 مم. تصفح منتجاتنا أو احسب سعر مشروعك الآن." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://media.printables.com/media/prints/106225/images/1059635_413f271a-7a5e-4efc-8597-defd139fc7a9/thumbs/inside/1280x960/jpg/all_2x_yellow.webp" />
+  <meta property="og:image" content="https://media.printables.com/media/prints/106225/images/1059635_413f271a-7a5e-4efc-8597-defd139fc319/thumbs/inside/1280x960/png/raspberry-pi-4-case-yellow.webp" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="shortcut icon" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <script>window.alert("صلي علي النبي ::قول مشاء الله")</script>
+
+  <div class="cursor-reticle" id="cursor-reticle" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
 
   <!-- الهيدر -->
   <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="logo">LayerLab <span>3D</span></a>
-      <nav class="nav-links">
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="logo-mark"></span><span>LayerLab <strong>3D</strong></span></a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#lab-viewer">عارض 3D</a>
         <a href="#products">المنتجات</a>
-        <a href="#how-it-works">كيف نعمل؟</a>
-        <a href="#custom">طلب طباعة خاصة</a>
+        <a href="#workflow">كيف نعمل</a>
+        <a href="#materials">الخامات</a>
+        <a href="#before-after">التشطيب</a>
+        <a href="#calculator">الحاسبة</a>
+        <a href="#faq">الأسئلة</a>
       </nav>
-      <button class="cart-btn" id="openCartBtn" aria-label="فتح سلة المشتريات">
-        🛒 السلة <span class="badge" id="cartCount">0</span>
-      </button>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="open-cart-btn">السلة (<span id="cart-count">0</span>)</button>
+        <a href="#calculator" class="btn btn-amber btn-sm">اطلب الآن</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="القائمة">☰</button>
+      </div>
     </div>
   </header>
 
-  <!-- القسم الرئيسي -->
+  <!-- الهيرو + Telemetry -->
   <section class="hero">
-    <div class="container hero-content">
-      <span class="pill">طباعة ثلاثية الأبعاد عالية الدقة</span>
-      <h1>نحوّل فكرتك إلى <span class="highlight">قطعة حقيقية</span></h1>
-      <p>
-        علب إلكترونيات بمقاسات مظبوطة، ديكورات عصرية، ميداليات بالأسماء، إكسسوارات مكتب، وقطع مخصصة
-        تُطبع حسب طلبك بأفضل خامات البلاستيك.
-      </p>
-      <div class="hero-actions">
-        <a href="#products" class="btn btn-primary">تصفح المنتجات</a>
-        <a href="#custom" class="btn btn-outline">اطلب تصميم خاص</a>
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="pill-badge"><span class="dot"></span>HUD EDITION • CREALITY FDM &amp; CUSTOM CAD</div>
+        <h1>
+          نصنع <span class="text-gradient" id="typewriter">علب إلكترونيات</span><span class="cursor">|</span><br>
+          بدقة المليمتر
+        </h1>
+        <p class="hero-desc">
+          في <strong>LayerLab 3D</strong> نحوّل رسومات الـ CAD والأفكار إلى قطع حقيقية متينة باستخدام طابعات Creality بتقنية FDM. تصميم وتنفيذ علب إلكترونيات، باور بانك، مشاريع تخرج، وهدايا مخصصة بالاسم.
+        </p>
+        <div class="hero-cta">
+          <a href="#products" class="btn btn-amber btn-lg">تصفح المنتجات</a>
+          <a href="#lab-viewer" class="btn btn-ghost btn-lg">افتح عارض الـ 3D</a>
+        </div>
+
+        <div class="telemetry-bar" id="telemetry-bar">
+          <div><span>NOZZLE</span><strong id="tel-nozzle">240°C</strong></div>
+          <div><span>BED</span><strong id="tel-bed">80°C</strong></div>
+          <div><span>LAYER</span><strong id="tel-layer">0.20mm</strong></div>
+          <div><span>PROFILE</span><strong id="tel-mat">PETG</strong></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="visual-frame float-anim">
+          <img src="https://media.printables.com/media/prints/106225/images/1059635_413f271a-7a5e-4efc-8597-defd139fc319/thumbs/inside/1280x960/png/raspberry-pi-4-case-yellow.webp" alt="علبة إلكترونيات مطبوعة ثلاثية الأبعاد" />
+          <div class="floating-chip chip-top">
+            <span class="chip-label">دقة الطبقة</span>
+            <strong>0.10 – 0.28 mm</strong>
+          </div>
+          <div class="floating-chip chip-bottom">
+            <span class="chip-label">الخامات المتاحة</span>
+            <strong>PLA • PETG • ABS • TPU</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الإحصائيات -->
+    <div class="container">
+      <div class="stats-strip reveal">
+        <div class="stat-item"><strong>+<span class="counter" data-target="150">0</span></strong><span>قطعة ومشروع تم تنفيذهم</span></div>
+        <div class="stat-item"><strong><span class="counter" data-target="6">0</span> خامات</strong><span>هندسية واقتصادية ومرنة</span></div>
+        <div class="stat-item"><strong><span class="counter" data-target="100">0</span>%</strong><span>تصميم مخصص بالمليمتر</span></div>
+        <div class="stat-item"><strong><span class="counter" data-target="27">0</span></strong><span>محافظة نصل لها بالشحن</span></div>
       </div>
     </div>
   </section>
 
-  <!-- قسم كيف نعمل؟ -->
-  <section class="section how-section" id="how-it-works">
+  <!-- شريط Marquee -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span>⚡ طباعة FDM بدقة 0.1 مم</span><span>•</span>
+      <span>📦 علب إلكترونيات مخصصة</span><span>•</span>
+      <span>🔋 أغلفة باور بانك Type-C</span><span>•</span>
+      <span>🧩 خامات PLA / PETG / ABS / ASA / TPU</span><span>•</span>
+      <span>🎓 مشاريع تخرج ونماذج أولية</span><span>•</span>
+      <span>🚚 شحن لجميع محافظات مصر</span><span>•</span>
+      <span>⚡ طباعة FDM بدقة 0.1 مم</span><span>•</span>
+      <span>📦 علب إلكترونيات مخصصة</span><span>•</span>
+      <span>🔋 أغلفة باور بانك Type-C</span><span>•</span>
+      <span>🧩 خامات PLA / PETG / ABS / ASA / TPU</span><span>•</span>
+      <span>🎓 مشاريع تخرج ونماذج أولية</span><span>•</span>
+      <span>🚚 شحن لجميع محافظات مصر</span>
+    </div>
+  </div>
+
+  <!-- عارض 3D تفاعلي للعلبة -->
+  <section class="section" id="lab-viewer">
     <div class="container">
-      <div class="section-header center">
-        <h2>إزاي تطلب مننا في 3 خطوات؟</h2>
+      <div class="section-head reveal">
+        <span class="section-tag">LIVE CAD PREVIEW</span>
+        <h2>محاكاة أبعاد العلبة ثلاثية الأبعاد</h2>
+        <p>اسحب بالماوس داخل المربع لتدوير العلبة، وغير الأبعاد أو الخامة وشوف التفاعل لحظياً.</p>
       </div>
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>اختر المنتج أو ابعت فكرتك</h3>
-          <p>تصفح المنتجات الجاهزة وحدد لونك المفضل، أو ابعتلنا مقاسات القطعة اللي في دماغك.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>نطبعها بدقة عالية</h3>
-          <p>نجهز التصميم ونطبعه بخامات PLA / PETG قوية وتشطيب نضيف يليق بمشروعك.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>توصيل سريع لباب البيت</h3>
-          <p>بنتواصل معاك على الواتساب لتأكيد الطلب ونوصلهولك في أسرع وقت.</p>
+      <div class="lab-grid reveal">
+        <canvas id="box-3d-canvas" width="560" height="360"></canvas>
+        <div class="lab-controls spotlight">
+          <label>الطول (mm): <span id="v-l">90</span><input type="range" id="r-l" min="40" max="180" value="90" /></label>
+          <label>العرض (mm): <span id="v-w">60</span><input type="range" id="r-w" min="30" max="140" value="60" /></label>
+          <label>الارتفاع (mm): <span id="v-h">32</span><input type="range" id="r-h" min="18" max="90" value="32" /></label>
+          <label>لون الخامة:
+            <select id="r-color">
+              <option value="#facc15">كهرماني (LayerLab Amber)</option>
+              <option value="#38bdf8">أزرق هندسي</option>
+              <option value="#22c55e">أخضر PETG</option>
+              <option value="#e2e8f0">رمادي CAD</option>
+            </select>
+          </label>
+          <button class="btn btn-amber btn-block" id="add-custom-box-btn">إضافة العلبة المخصصة للسلة</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- قسم المنتجات -->
-  <section class="section" id="products">
+  <!-- معرض المنتجات -->
+  <section class="section section-alt" id="products">
     <div class="container">
-      <div class="section-header">
-        <h2>أحدث المنتجات الجاهزة</h2>
-        <div class="search-box">
-          <input type="text" id="searchInput" placeholder="ابحث عن منتج (مثال: علبة، ميدالية، ستاند...)" />
-        </div>
+      <div class="section-head reveal">
+        <span class="section-tag">معرض الأعمال</span>
+        <h2>منتجات وأعمال جاهزة للطلب والتخصيص</h2>
+        <p>ابحث أو فلتر أو رتب حسب السعر، واضغط على أي منتج لاختيار اللون أو إضافته للسلة.</p>
       </div>
 
-      <div class="filters" id="filterButtons">
-        <button class="filter-btn active" data-category="all">الكل</button>
-        <button class="filter-btn" data-category="enclosures">علب إلكترونيات</button>
-        <button class="filter-btn" data-category="decor">ديكورات وميداليات</button>
-        <button class="filter-btn" data-category="accessories">إكسسوارات</button>
-        <button class="filter-btn" data-category="desk">مكتب ومذاكرة</button>
+      <div class="toolbar reveal">
+        <input type="search" id="product-search" class="search-input" placeholder="ابحث عن منتج (مثلاً: باور بانك، علبة، ميدالية...)" />
+        <select id="product-sort" class="sort-select">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+        </select>
       </div>
 
-      <div class="products-grid" id="productsGrid">
-        <!-- المنتجات بتتولد تلقائي من script.js -->
+      <div class="filter-bar reveal" id="product-filters">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="electronics">علب إلكترونيات</button>
+        <button class="filter-btn" data-filter="decor">ديكورات ومكتب</button>
+        <button class="filter-btn" data-filter="gifts">ميداليات وهدايا</button>
+        <button class="filter-btn" data-filter="projects">مشاريع وروبوتات</button>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+      <p class="empty-msg" id="empty-msg" hidden>مفيش منتجات مطابقة للبحث ده دلوقتي — جرب كلمة تانية.</p>
+    </div>
+  </section>
+
+  <!-- رحلة التنفيذ -->
+  <section class="section" id="workflow">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">آلية العمل</span>
+        <h2>رحلة فكرتك في 4 خطوات واضحة</h2>
+      </div>
+      <div class="timeline-grid">
+        <div class="step-box spotlight tilt-card reveal"><div class="step-num">01</div><h3>إرسال الملف أو الفكرة</h3><p>ابعت ملف STL جاهز، أو صورة ومقاسات البوردة/المنتج على واتساب.</p></div>
+        <div class="step-box spotlight tilt-card reveal"><div class="step-num">02</div><h3>التصميم والمراجعة</h3><p>بنراجع الملف أو نصمم العلبة على CAD ونبعتلك التكلفة قبل البدء.</p></div>
+        <div class="step-box spotlight tilt-card reveal"><div class="step-num">03</div><h3>الطباعة وضبط الجودة</h3><p>بنختار الخامة وإعدادات القوة المناسبة ونبدأ الطباعة بدقة.</p></div>
+        <div class="step-box spotlight tilt-card reveal"><div class="step-num">04</div><h3>التشطيب والتسليم</h3><p>بننضف الدعامات، نراجع الأبعاد بالقدمة، ونشحن لجميع المحافظات.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- قسم الطلب المخصص -->
-  <section class="section custom-section" id="custom">
+  <!-- دليل الخامات -->
+  <section class="section section-alt" id="materials">
     <div class="container">
-      <div class="custom-card">
-        <div>
-          <h2>عندك فكرة أو مقاسات معينة؟</h2>
-          <p>
-            اكتب لنا تفاصيل القطعة اللي محتاجها (الأبعاد، اللون، أو رابط ملف STL إن وجد)،
-            وهنرد عليك فوراً على الواتساب بالسعر ووقت التنفيذ.
-          </p>
+      <div class="section-head reveal">
+        <span class="section-tag">المواصفات الفنية</span>
+        <h2>دليل الخامات الهندسية</h2>
+      </div>
+      <div class="filter-bar reveal" id="material-filters">
+        <button class="filter-btn active" data-filter="all">الكل (6)</button>
+        <button class="filter-btn" data-filter="eco">اقتصادي وديكور</button>
+        <button class="filter-btn" data-filter="eng">هندسي وعلب</button>
+        <button class="filter-btn" data-filter="flex">مرن ومطاطي</button>
+      </div>
+      <div class="materials-grid" id="materials-grid">
+        <article class="card mat-card spotlight tilt-card reveal" data-category="eco">
+          <div class="mat-head"><h3>PLA</h3><span class="mat-tag">اقتصادي</span></div>
+          <p>أعلى دقة تفاصيل ومظهر ناعم. مثالي للميداليات بالأسماء والديكورات.</p>
+          <div class="mat-meter"><span>تحمل الحرارة (منخفض – متوسط)</span><div class="meter-track"><div class="meter-fill" style="--target-w: 45%"></div></div></div>
+          <div class="mat-note">ملاحظة: غير مناسب للحرارة المباشرة أو داخل العربية في الصيف.</div>
+        </article>
+        <article class="card mat-card spotlight tilt-card reveal" data-category="eco">
+          <div class="mat-head"><h3>PLA+</h3><span class="mat-tag">أقوى من العادي</span></div>
+          <p>متانة أعلى ومقاومة للتشقق عند المسامير. رائع لإكسسوارات المكتب.</p>
+          <div class="mat-meter"><span>تحمل الحرارة (متوسط)</span><div class="meter-track"><div class="meter-fill" style="--target-w: 55%"></div></div></div>
+          <div class="mat-note">ملاحظة: أفضل من PLA العادي للقطع اليومية داخل المنزل.</div>
+        </article>
+        <article class="card mat-card spotlight tilt-card reveal" data-category="eng">
+          <div class="mat-head"><h3>PETG</h3><span class="mat-tag tag-amber">الأكثر طلباً للعلب</span></div>
+          <p>توازن ممتاز بين المتانة والمرونة. الخيار الأول لعلب الإلكترونيات والباور بانك.</p>
+          <div class="mat-meter"><span>تحمل الحرارة (عالي)</span><div class="meter-track"><div class="meter-fill" style="--target-w: 78%"></div></div></div>
+          <div class="mat-note">أنسب استخدام: علب البوردات، أجزاء الروبوتات، والمشاريع العملية.</div>
+        </article>
+        <article class="card mat-card spotlight tilt-card reveal" data-category="eng">
+          <div class="mat-head"><h3>ABS</h3><span class="mat-tag tag-amber">هندسي ثقيل</span></div>
+          <p>صلابة ميكانيكية عالية ومقاومة للحرارة، وقابل للصنفرة والتشطيب.</p>
+          <div class="mat-meter"><span>تحمل الحرارة (ممتاز)</span><div class="meter-track"><div class="meter-fill" style="--target-w: 92%"></div></div></div>
+          <div class="mat-note">أنسب استخدام: التروس، الحوامل الصناعية، وأغطية الدوائر الساخنة.</div>
+        </article>
+        <article class="card mat-card spotlight tilt-card reveal" data-category="eng">
+          <div class="mat-head"><h3>ASA</h3><span class="mat-tag tag-amber">مقاوم للجو</span></div>
+          <p>مقاوم للأشعة فوق البنفسجية (UV) وأشعة الشمس المباشرة والمطر.</p>
+          <div class="mat-meter"><span>تحمل الحرارة (ممتاز)</span><div class="meter-track"><div class="meter-fill" style="--target-w: 95%"></div></div></div>
+          <div class="mat-note">أنسب استخدام: الصناديق الخارجية والحساسات المعرضة للشمس.</div>
+        </article>
+        <article class="card mat-card spotlight tilt-card reveal" data-category="flex">
+          <div class="mat-head"><h3>TPU (مرن)</h3><span class="mat-tag tag-blue">مطاطي</span></div>
+          <p>مرونة عالية جداً، يمتص الصدمات ويمنع الانزلاق. ممتاز لجوانات العزل.</p>
+          <div class="mat-meter"><span>تحمل الحرارة (متوسط – جيد)</span><div class="meter-track"><div class="meter-fill" style="--target-w: 65%"></div></div></div>
+          <div class="mat-note">ملاحظة: طباعته أبطأ قليلاً ويُحدد توفره حسب الطلب.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- مقارنة قبل / بعد التشطيب -->
+  <section class="section" id="before-after">
+    <div class="container ba-container reveal">
+      <div class="section-head">
+        <span class="section-tag">POST-PROCESSING</span>
+        <h2>الفرق بين الطباعة الخام والتشطيب النهائي</h2>
+      </div>
+      <div class="ba-box">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80" alt="بعد التشطيب" class="ba-img" />
+        <div class="ba-overlay" id="ba-overlay">
+          <img src="https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=1000&q=80" alt="قبل التشطيب" class="ba-img" />
+        </div>
+        <input type="range" min="5" max="95" value="50" id="ba-slider" class="ba-slider" aria-label="مقارنة قبل وبعد" />
+      </div>
+    </div>
+  </section>
+
+  <!-- حاسبة التكلفة والأبعاد -->
+  <section class="section section-alt" id="calculator">
+    <div class="container">
+      <div class="calc-shell spotlight reveal">
+        <div class="section-head">
+          <span class="section-tag">تسعير فوري</span>
+          <h2>حاسبة التكلفة والأبعاد التقديرية</h2>
         </div>
 
-        <form id="customOrderForm" class="custom-form">
-          <input type="text" id="custName" placeholder="اسمك" required />
-          <select id="custColor" required>
-            <option value="">اختر اللون المفضل</option>
-            <option value="أسود">أسود</option>
-            <option value="أبيض">أبيض</option>
-            <option value="رمادي">رمادي</option>
-            <option value="أحمر">أحمر</option>
-            <option value="أزرق">أزرق</option>
-            <option value="لون آخر (سأوضحه في الرسالة)">لون آخر</option>
-          </select>
-          <textarea id="custDetails" rows="4" placeholder="وصف القطعة، المقاسات التقريبية، أو أي ملاحظات..." required></textarea>
-          <button type="submit" class="btn btn-primary full-width">
-            إرسال الطلب على واتساب 💬
-          </button>
-        </form>
+        <div class="calc-layout">
+          <div class="calc-form">
+            <div class="field-row-3">
+              <div class="field"><label for="dim-l">الطول (mm)</label><input type="number" id="dim-l" min="5" max="300" placeholder="80" /></div>
+              <div class="field"><label for="dim-w">العرض (mm)</label><input type="number" id="dim-w" min="5" max="300" placeholder="50" /></div>
+              <div class="field"><label for="dim-h">الارتفاع (mm)</label><input type="number" id="dim-h" min="5" max="300" placeholder="25" /></div>
+            </div>
+            <p class="fit-badge" id="fit-badge">تلميح: اكتب أبعاد البوردة لتحديد فئة الحجم تلقائياً.</p>
+
+            <div class="field">
+              <label for="calc-type">نوع الطلب</label>
+              <select id="calc-type">
+                <option value="0">معايا ملف تصميم جاهز (STL / OBJ)</option>
+                <option value="100">محتاج تصميم 3D من الصفر (+100 ج.م)</option>
+                <option value="150">تصميم علبة على مقاس بوردة (+150 ج.م)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="calc-size">حجم القطعة التقريبي</label>
+              <select id="calc-size">
+                <option value="60">صغير — ميدالية / قطعة حتى 5 سم</option>
+                <option value="140" selected>متوسط — علبة إلكترونيات (5 إلى 12 سم)</option>
+                <option value="280">كبير — مجسم / مشروع حتى 20 سم</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="calc-material">الخامة (تحدّث شريط Telemetry تلقائياً)</label>
+              <select id="calc-material">
+                <option value="PLA|205|60|0.16|1">PLA (205°C)</option>
+                <option value="PLA+|215|65|0.16|1.15">PLA+ (215°C)</option>
+                <option value="PETG|240|80|0.20|1.25" selected>PETG (240°C)</option>
+                <option value="TPU|225|50|0.20|1.35">TPU (225°C)</option>
+                <option value="ABS|255|100|0.20|1.4">ABS (255°C)</option>
+                <option value="ASA|260|105|0.20|1.45">ASA (260°C)</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="calc-infill">كثافة الحشو</label>
+                <select id="calc-infill">
+                  <option value="1">عادي (15% – 20%)</option>
+                  <option value="1.18">متوسط (35% – 40%)</option>
+                  <option value="1.4">صلب هندسي (70%+)</option>
+                </select>
+              </div>
+              <div class="field"><label for="calc-qty">الكمية</label><input type="number" id="calc-qty" min="1" max="500" value="1" /></div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <span class="summary-label">السعر التقديري الإجمالي</span>
+            <div class="summary-price"><span id="estimated-price">175</span> <small>ج.م</small></div>
+            <p class="summary-note" id="qty-note">لقطعة واحدة • السعر النهائي يُؤكد بعد مراجعة الوزن.</p>
+            <button id="calc-add-btn" class="btn btn-amber btn-lg btn-block">أضف للسلة</button>
+            <button id="whatsapp-order-btn" class="btn btn-whatsapp btn-lg btn-block" style="margin-top:10px;">إرسال الطلب مباشرة على واتساب</button>
+            <button id="copy-spec-btn" class="btn btn-ghost btn-sm btn-block" style="margin-top:10px;">نسخ ملخص الطلب</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container faq-container reveal">
+      <div class="section-head"><span class="section-tag">FAQ</span><h2>الأسئلة الشائعة</h2></div>
+      <div class="faq-list">
+        <details class="faq-item" open><summary>ما هي صيغ الملفات المقبولة؟</summary><p>نقبل <strong>STL</strong> و<strong>OBJ</strong> و<strong>3MF</strong>، أو نصمم لك العلبة من الصفر على CAD.</p></details>
+        <details class="faq-item"><summary>إزاي بتضمنوا المقاس على البوردة؟</summary><p>بنشتغل بسماح هندسي مدروس ونراجع فتحات الـ Type-C والمسامير بالمليمتر.</p></details>
+        <details class="faq-item"><summary>مدة التنفيذ قد إيه؟</summary><p>غالباً من <strong>1 إلى 3 أيام عمل</strong> حسب الحجم والكمية.</p></details>
       </div>
     </div>
   </section>
 
   <!-- الفوتر -->
   <footer class="footer">
-    <div class="container">
-      <p>© 2026 LayerLab 3D — جميع الحقوق محفوظة.</p>
+    <div class="container footer-inner">
+      <div><a href="#" class="logo"><span class="logo-mark"></span><span>LayerLab <strong>3D</strong></span></a><p class="footer-desc">استوديو مصري متخصص في الطباعة ثلاثية الأبعاد وتصميم علب الإلكترونيات.</p></div>
+      <div class="footer-links"><a href="#products">المنتجات</a><a href="#lab-viewer">عارض 3D</a><a href="#materials">الخامات</a><a href="#calculator">الحاسبة</a></div>
     </div>
+    <div class="footer-bottom">© 2026 LayerLab 3D — جميع الحقوق محفوظة.</div>
   </footer>
 
-  <!-- نافذة تفاصيل المنتج (Quick View Modal) -->
-  <div class="modal-overlay" id="productModalOverlay">
-    <div class="modal-card" id="productModal" role="dialog" aria-modal="true">
-      <button class="modal-close" id="closeModalBtn" aria-label="إغلاق">✕</button>
+  <!-- مودال المنتج -->
+  <div class="modal-backdrop" id="product-modal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="إغلاق">×</button>
       <div class="modal-grid">
-        <div class="modal-image">
-          <img id="modalImg" src="" alt="" />
-        </div>
-        <div class="modal-details">
-          <span class="product-category" id="modalCategory"></span>
-          <h2 id="modalTitle"></h2>
-          <p class="modal-price" id="modalPrice"></p>
-          <p class="modal-desc" id="modalDesc"></p>
-
-          <ul class="specs-list">
-            <li><strong>الخامة:</strong> <span id="modalMaterial"></span></li>
-            <li><strong>المقاسات التقريبية:</strong> <span id="modalSize"></span></li>
-            <li><strong>مدة التنفيذ:</strong> <span id="modalTime"></span></li>
-          </ul>
-
-          <div class="option-group">
-            <label>اختر اللون:</label>
-            <div class="color-swatches" id="modalColors"></div>
-          </div>
-
-          <div class="modal-actions">
-            <div class="qty-controls modal-qty">
-              <button class="qty-btn" id="modalQtyMinus">-</button>
-              <span id="modalQtyVal">1</span>
-              <button class="qty-btn" id="modalQtyPlus">+</button>
+        <div class="modal-img"><img id="modal-img" src="" alt="" /></div>
+        <div class="modal-info">
+          <span class="mat-tag tag-amber" id="modal-cat"></span>
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+          <div class="color-picker">
+            <span class="color-label">اختر اللون: <strong id="selected-color-name">أسود مطفي</strong></span>
+            <div class="swatches" id="modal-swatches">
+              <button class="swatch active" data-color="أسود مطفي" style="background:#1e293b"></button>
+              <button class="swatch" data-color="كهرماني أصفر" style="background:#facc15"></button>
+              <button class="swatch" data-color="أبيض نقي" style="background:#f8fafc"></button>
+              <button class="swatch" data-color="رمادي هندسي" style="background:#64748b"></button>
             </div>
-            <button class="btn btn-primary flex-1" id="modalAddBtn">
-              أضف للسلة
-            </button>
           </div>
+          <div class="modal-specs">
+            <div><span>الخامة:</span> <strong id="modal-mat"></strong></div>
+            <div><span>السعر:</span> <strong id="modal-price"></strong></div>
+          </div>
+          <button class="btn btn-amber btn-lg btn-block" id="modal-add-cart">أضف للسلة</button>
+          <button class="btn btn-whatsapp btn-lg btn-block" id="modal-whatsapp">اطلب عبر واتساب</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة السلة الجانبية -->
-  <div class="cart-overlay" id="cartOverlay"></div>
-  <aside class="cart-drawer" id="cartDrawer">
-    <div class="cart-header">
-      <h3>سلة المشتريات</h3>
-      <button class="close-btn" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
-    </div>
-
-    <div class="cart-items" id="cartItems">
-      <p class="empty-msg">السلة فاضية حالياً.</p>
-    </div>
-
-    <div class="cart-footer">
-      <div class="shipping-fields">
-        <input type="text" id="shipName" placeholder="الاسم بالكامل (مطلوب للطلب)" />
-        <input type="text" id="shipAddress" placeholder="المحافظة / العنوان التفصيلي" />
-      </div>
-      <div class="total-row">
-        <span>الإجمالي:</span>
-        <strong id="cartTotal">0 ج.م</strong>
-      </div>
-      <button class="btn btn-primary full-width" id="checkoutBtn">
-        إتمام الطلب عبر واتساب 💬
-      </button>
+  <!-- سلة الطلبات -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-head"><h3>سلة طلبات LayerLab 3D</h3><button id="close-cart-btn">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-foot">
+      <div>الإجمالي التقديري: <strong id="cart-total">0 ج.م</strong></div>
+      <button class="btn btn-whatsapp btn-block" id="checkout-wa-btn">إرسال السلة كاملة على واتساب</button>
     </div>
   </aside>
 
-  <!-- زر واتساب عائم -->
-  <a
-    href="https://wa.me/201102511772?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20LayerLab%203D%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="whatsapp-float"
-    aria-label="تواصل معنا عبر واتساب"
-    title="تواصل معنا على واتساب"
-  >
-    💬
-  </a>
-
-  <!-- نافذة تنبيه مخصصة داخل الصفحة -->
-  <div class="toast" id="toast"></div>
-
+  <div class="toast" id="toast">تم نسخ ملخص الطلب بنجاح ✓</div>
   <script src="script.js"></script>
 </body>
 </html>
